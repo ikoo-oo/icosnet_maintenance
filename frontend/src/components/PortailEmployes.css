@@ -1,0 +1,159 @@
+
+.portail-employes{
+  --navy:#0A2540; --navy2:#123B66; --ink:#12314F; --slate:#46688A; --mute:#64809C;
+  --brand:#08A1D9; --brand-deep:#0787BB; --line:#D7E5F0; --field:#FBFDFF;
+}
+ .portail-employes *{box-sizing:border-box;margin:0;padding:0}
+.portail-employes{height:100%;}
+.portail-employes{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+.portail-employes .stage{position:relative;width:100%;height:100vh;min-height:100vh;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 12% -6%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+    radial-gradient(900px 700px at 108% 112%, rgba(151,205,240,.35), rgba(151,205,240,0) 62%),
+    linear-gradient(178deg,#F5FAFE 0%,#E9F4FC 46%,#D6EAF8 100%);
+}
+/* ---------- header ---------- */
+.portail-employes header{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;
+  padding:40px 64px;z-index:6}
+.portail-employes header .logo{height:34px;width:auto;display:block}
+.portail-employes header .tag{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mute);
+  display:flex;align-items:center;gap:9px}
+.portail-employes header .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 4px rgba(8,161,217,.14)}
+/* ---------- decorations ---------- */
+.portail-employes .deco{position:absolute;z-index:1;pointer-events:none}
+.portail-employes .net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.portail-employes .float-a{animation:drift 13s ease-in-out infinite}
+.portail-employes .float-b{animation:drift 17s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.portail-employes .equip-ghost{position:absolute;z-index:1;pointer-events:none;filter:saturate(.75)}
+.portail-employes .icon-ghost{position:absolute;z-index:1;color:var(--navy);pointer-events:none}
+/* ---------- layout ---------- */
+.portail-employes .wrap{position:relative;z-index:5;height:100%;max-width:1250px;margin:0 auto;
+  display:grid;align-items:center;padding:96px 60px 64px}
+/* ---------- typography ---------- */
+.portail-employes .eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;
+  letter-spacing:.22em;color:var(--brand-deep);text-transform:uppercase}
+.portail-employes .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--brand)}
+.portail-employes h1{font-family:'Inter Display','Inter',sans-serif;font-weight:600;color:var(--navy);
+  font-size:51px;line-height:1.12;letter-spacing:-.022em;margin:20px 0 0}
+.portail-employes h1 .accent{color:var(--brand-deep)}
+.portail-employes .sub{font-size:17px;line-height:1.6;color:var(--slate);margin-top:18px;max-width:46ch}
+/* ---------- buttons ---------- */
+.portail-employes .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  font-family:inherit;font-size:16px;font-weight:600;letter-spacing:.01em;color:#fff;
+  background:linear-gradient(180deg,#16436F 0%,#0B2C50 100%);
+  border:1px solid rgba(9,32,58,.9);border-radius:14px;cursor:pointer;
+  padding:0 30px;height:56px;
+  box-shadow:0 12px 26px rgba(11,44,80,.26),0 2px 6px rgba(11,44,80,.18),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+}
+.portail-employes .btn:hover{filter:brightness(1.12);box-shadow:0 16px 32px rgba(11,44,80,.3),inset 0 1px 0 rgba(255,255,255,.16)}
+.portail-employes .btn:active{transform:translateY(1px) scale(.995)}
+.portail-employes .btn:focus-visible{outline:3px solid rgba(8,161,217,.5);outline-offset:3px}
+.portail-employes .btn svg{flex:none}
+/* ---------- mascot ---------- */
+.portail-employes .mascot{position:relative}
+.portail-employes .mascot img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.portail-employes .eye{position:absolute}
+.portail-employes .pupil{position:absolute;left:50%;top:50%;border-radius:50%;
+  transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px));will-change:transform}
+.portail-employes .cloud-pupil{width:66%;height:66%;
+  background:radial-gradient(circle at 34% 30%,#54545E 0%,#2B2B34 42%,#131318 78%,#0B0B0F 100%);
+  box-shadow:inset 0 -4px 8px rgba(126,99,80,.5),inset 0 4px 7px rgba(24,38,62,.62),0 1px 3px rgba(10,20,35,.35)}
+.portail-employes .cloud-pupil::before{content:"";position:absolute;width:27%;height:27%;left:19%;top:15%;
+  border-radius:50%;background:#fff;filter:blur(.4px);opacity:.97}
+.portail-employes .cloud-pupil::after{content:"";position:absolute;width:11%;height:11%;right:17%;bottom:19%;
+  border-radius:50%;background:rgba(255,255,255,.55);filter:blur(.8px)}
+.portail-employes .eq-pupil{width:62%;height:62%;
+  background:radial-gradient(circle at 38% 32%,#C9E5F4 0%,#82B5D6 28%,#3E7BA3 58%,#20506F 84%,#163A50 100%);
+  box-shadow:inset 0 -2px 5px rgba(10,40,60,.5),0 1px 3px rgba(10,20,35,.3)}
+.portail-employes .eq-pupil::before{content:"";position:absolute;width:47%;height:47%;left:26.5%;top:23.5%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#242C37,#0C131B 72%)}
+.portail-employes .eq-pupil::after{content:"";position:absolute;width:23%;height:23%;right:15%;top:13%;
+  border-radius:50%;background:#fff;filter:blur(.3px);opacity:.96}
+.portail-employes .shadow-pad{position:absolute;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(13,48,86,.26),rgba(13,48,86,0) 70%);
+  filter:blur(7px);pointer-events:none}
+/* ---------- card / form ---------- */
+.portail-employes .card{background:rgba(255,255,255,.94);border:1px solid #E2EDF6;border-radius:22px;
+  box-shadow:0 30px 70px rgba(13,48,86,.13),0 3px 10px rgba(13,48,86,.06);
+  padding:42px 42px 34px;width:470px}
+.portail-employes .card h2{font-family:'Inter Display','Inter',sans-serif;font-size:28px;font-weight:600;
+  letter-spacing:-.015em;color:var(--navy)}
+.portail-employes .card .lede{font-size:14.5px;line-height:1.55;color:var(--slate);margin-top:7px}
+.portail-employes form{margin-top:28px}
+.portail-employes .field{margin-bottom:20px}
+.portail-employes label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:.005em}
+.portail-employes .control{position:relative}
+.portail-employes .control .lead{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#7C97B2;pointer-events:none;display:flex}
+.portail-employes input[type=email],.portail-employes input[type=password],.portail-employes input[type=text]{
+  width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);
+  font-family:inherit;font-size:15px;color:var(--navy);padding:0 46px 0 44px;
+  transition:border-color .15s,box-shadow .15s;caret-color:var(--brand)}
+.portail-employes input::placeholder{color:#9FB4C8}
+.portail-employes input:hover{border-color:#C2D6E6}
+.portail-employes input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(8,161,217,.16);background:#fff}
+.portail-employes .reveal{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;
+  border:none;background:transparent;border-radius:9px;color:#7C97B2;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.portail-employes .reveal:hover{background:#EDF5FB;color:var(--slate)}
+.portail-employes .row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 26px}
+.portail-employes .check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--slate);cursor:pointer;user-select:none}
+.portail-employes .check input{appearance:none;width:18px;height:18px;border:1.5px solid #C6DAE9;border-radius:5.5px;background:#fff;cursor:pointer;position:relative;transition:.15s}
+.portail-employes .check input:checked{background:var(--brand);border-color:var(--brand)}
+.portail-employes .check input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.portail-employes .link{font-size:13.5px;font-weight:600;color:var(--brand-deep);text-decoration:none}
+.portail-employes .link:hover{text-decoration:underline}
+.portail-employes .btn-block{width:100%}
+.portail-employes .secure{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;
+  font-size:12.5px;color:var(--mute)}
+.portail-employes .secure svg{flex:none;color:#8FA9C2}
+/* ---------- mobile ---------- */
+@media (max-width:700px){
+  .portail-employes header{padding:30px 24px}
+  .portail-employes header .logo{height:26px}
+  .portail-employes header .tag{display:none}
+  .portail-employes .wrap{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    max-width:none;padding:0 24px}
+  .portail-employes .net-d{display:none}
+  .portail-employes h1{font-size:30px;line-height:1.2;letter-spacing:-.018em}
+  .portail-employes .sub{font-size:15px;line-height:1.55;margin-top:12px}
+  .portail-employes .btn{height:54px;font-size:15.5px}
+  .portail-employes .card{width:100%;padding:26px 22px 22px;border-radius:18px}
+  .portail-employes .card h2{font-size:22px}
+  .portail-employes .card .lede{font-size:13px;margin-top:5px}
+  .portail-employes form{margin-top:20px}
+  .portail-employes .field{margin-bottom:15px}
+  .portail-employes label{font-size:13px;margin-bottom:6px}
+  .portail-employes input[type=email],.portail-employes input[type=password],.portail-employes input[type=text]{height:48px;font-size:14.5px}
+  .portail-employes .row{margin:0 0 19px}
+  .portail-employes .check,.portail-employes .link{font-size:12.5px}
+  .portail-employes .secure{margin-top:16px;font-size:11.5px}
+  .portail-employes .net-m{display:block}
+}
+@media (min-width:701px){ .portail-employes .net-m{display:none} }
+
+.portail-employes .wrap{grid-template-columns:1.04fr .96fr;gap:30px}
+.portail-employes .hero-copy{padding-bottom:34px}
+.portail-employes .hero-copy .btn{margin-top:38px;min-width:216px}
+.portail-employes .hero-art{position:relative;display:flex;justify-content:center}
+.portail-employes .hero-art .mascot{position:relative;z-index:3}
+.portail-employes .hero-art .shadow-pad{width:66%;height:44px;left:17%;bottom:-52px}
+@media (max-width:700px){
+  .portail-employes .hero-copy{padding:118px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .portail-employes .eyebrow{justify-content:center}
+  .portail-employes .eyebrow::before{display:none}
+  .portail-employes h1{margin-top:14px;max-width:17ch}
+  .portail-employes .sub{max-width:30ch}
+  .portail-employes .hero-copy .btn{margin-top:28px;width:100%;min-width:0}
+  .portail-employes .hero-art{margin-top:52px}
+  .portail-employes .hero-art .mascot{width:318px !important}
+  .portail-employes .hero-art .shadow-pad{bottom:-30px;height:30px}
+  .portail-employes .sw-ghost{left:22px !important;bottom:34px !important;width:92px !important}
+  .portail-employes .rt-ghost{right:18px !important;left:auto !important;bottom:118px !important;width:76px !important}
+}
+
+.portail-employes { min-height: 100vh; width: 100%; overflow: hidden; }
