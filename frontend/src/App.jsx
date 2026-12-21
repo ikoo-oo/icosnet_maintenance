@@ -1,11 +1,16 @@
 import PortailEmployes from "./components/homepage/PortailEmployes";
 import { LanguageProvider } from "./context/LanguageContext";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
   return (
    
     <LanguageProvider>
-      <PortailEmployes />
+      <BrowserRouter>
+      <Routes>
+       <Route path="/portal" element={<PortailEmployes />} />
+      </Routes>
+      </BrowserRouter>
     </LanguageProvider>
    
   );
