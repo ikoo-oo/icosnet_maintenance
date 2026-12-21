@@ -4,9 +4,11 @@ import equipement from "../../assets/equipement.png";
 import Header from "../header/Header";
 import Footer from "../footer/Footer";
 import { useLanguage } from "../../context/LanguageContext"
+import { useNavigate } from "react-router-dom";
 
 export default function PortailEmployes() {
   const { t, isRtl } = useLanguage();
+  const navigate = useNavigate();
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const staticDir = params.get("static");
@@ -149,7 +151,7 @@ export default function PortailEmployes() {
               className="btn"
               id="cta"
               type="button"
-              onClick={() => (window.location.href = "signin.html")}
+              onClick={() => navigate("/connexion")}
             >
               {t.loginBtn}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
