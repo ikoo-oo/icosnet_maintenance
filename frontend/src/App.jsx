@@ -1,7 +1,14 @@
-import PortailEmployes from './components/PortailEmployes'
+import PortailEmployes from "./components/homepage/PortailEmployes";
+import { LanguageProvider } from "./context/LanguageContext";
 
 function App() {
-   return <PortailEmployes/>;
+  return (
+   
+    <LanguageProvider>
+      <PortailEmployes />
+    </LanguageProvider>
+   
+  );
 }
 
-export default App
+export default App;
