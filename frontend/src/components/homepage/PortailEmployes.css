@@ -34,13 +34,7 @@
     linear-gradient(178deg, #F5FAFE 0%, #E9F4FC 46%, #D6EAF8 100%);
 }
 
-/* ---------- HEADER INLINE SUPPRIMÉ ---------- */
-/* ❌ Anciennes règles à retirer :
-   .portail-employes header { ... }
-   .portail-employes header .logo { ... }
-   .portail-employes header .tag { ... }
-   .portail-employes header .tag::before { ... }
-*/
+
 
 /* ---------- DECORATIONS (nuages) ---------- */
 .portail-employes .deco { position: absolute; z-index: 1; pointer-events: none; }
@@ -76,8 +70,6 @@
   padding: 96px 60px 64px;
 }
 
-/* ---------- TYPOGRAPHIE ---------- */
-/* ❌ .eyebrow supprimée (remplacée par le label du Header) */
 
 .portail-employes h1 {
   font-family: 'Inter Display', 'Inter', sans-serif;

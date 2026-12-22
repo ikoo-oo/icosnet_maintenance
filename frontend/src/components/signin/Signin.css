@@ -1,0 +1,600 @@
+/* ============================================
+   SIGNIN PAGE - STYLES COMPLETS
+   ============================================ */
+
+/* ---------- Base ---------- */
+.signin-page {
+  --navy: #0A2540;
+  --navy2: #123B66;
+  --ink: #12314F;
+  --slate: #46688A;
+  --mute: #64809C;
+  --brand: #08A1D9;
+  --brand-deep: #0787BB;
+  --line: #D7E5F0;
+  --field: #FBFDFF;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.signin-page * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Stage ---------- */
+.signin-page .stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 620px at 12% -6%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(900px 700px at 108% 112%, rgba(151, 205, 240, 0.35), rgba(151, 205, 240, 0) 62%),
+    linear-gradient(178deg, #F5FAFE 0%, #E9F4FC 46%, #D6EAF8 100%);
+}
+
+/* ---------- Decorations (nuages flottants) ---------- */
+.signin-page .deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.signin-page .float-a {
+  animation: drift 13s ease-in-out infinite;
+}
+
+.signin-page .float-b {
+  animation: drift 17s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- Lignes décoratives cachées ---------- */
+.signin-page .net,
+.signin-page .net-d,
+.signin-page .net-m {
+  display: none !important;
+}
+
+/* ---------- Icones fantômes ---------- */
+.signin-page .icon-ghost {
+  position: absolute;
+  z-index: 1;
+  color: var(--navy);
+  pointer-events: none;
+}
+
+/* ---------- Layout principal ---------- */
+.signin-page .wrap {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  max-width: 1250px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 470px 1fr;
+  align-items: center;
+  gap: 80px;
+  padding: 96px 60px 64px;
+  box-sizing: border-box;
+}
+
+/* ---------- Colonne formulaire ---------- */
+.signin-page .form-col {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ---------- Card / Formulaire ---------- */
+.signin-page .card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #E2EDF6;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(13, 48, 86, 0.13), 0 3px 10px rgba(13, 48, 86, 0.06);
+  padding: 42px 42px 34px;
+  width: 470px;
+}
+
+.signin-page .card h2 {
+  font-family: 'Inter Display', 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--navy);
+}
+
+.signin-page .card .lede {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--slate);
+  margin-top: 7px;
+}
+
+.signin-page form {
+  margin-top: 28px;
+}
+
+.signin-page .field {
+  margin-bottom: 20px;
+}
+
+.signin-page label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: 0.005em;
+}
+
+.signin-page .control {
+  position: relative;
+}
+
+.signin-page .control .lead {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7C97B2;
+  pointer-events: none;
+  display: flex;
+}
+
+.signin-page input[type="email"],
+.signin-page input[type="password"],
+.signin-page input[type="text"] {
+  width: 100%;
+  height: 50px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--navy);
+  padding: 0 46px 0 44px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  caret-color: var(--brand);
+}
+
+.signin-page input::placeholder {
+  color: #9FB4C8;
+}
+
+.signin-page input:hover {
+  border-color: #C2D6E6;
+}
+
+.signin-page input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(8, 161, 217, 0.16);
+  background: #fff;
+}
+
+.signin-page .reveal {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  color: #7C97B2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signin-page .reveal:hover {
+  background: #EDF5FB;
+  color: var(--slate);
+}
+
+.signin-page .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 26px;
+}
+
+.signin-page .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--slate);
+  cursor: pointer;
+  user-select: none;
+}
+
+.signin-page .check input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #C6DAE9;
+  border-radius: 5.5px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: 0.15s;
+}
+
+.signin-page .check input:checked {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.signin-page .check input:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.5px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+.signin-page .link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--brand-deep);
+  text-decoration: none;
+}
+
+.signin-page .link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Boutons ---------- */
+.signin-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(180deg, #16436F 0%, #0B2C50 100%);
+  border: 1px solid rgba(9, 32, 58, 0.9);
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 0 30px;
+  height: 56px;
+  box-shadow: 0 12px 26px rgba(11, 44, 80, 0.26), 0 2px 6px rgba(11, 44, 80, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.signin-page .btn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 16px 32px rgba(11, 44, 80, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.signin-page .btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.signin-page .btn:focus-visible {
+  outline: 3px solid rgba(8, 161, 217, 0.5);
+  outline-offset: 3px;
+}
+
+.signin-page .btn svg {
+  flex: none;
+}
+
+.signin-page .btn-block {
+  width: 100%;
+}
+
+.signin-page .btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.signin-page .btn:disabled:hover {
+  filter: none;
+  box-shadow: 0 12px 26px rgba(11, 44, 80, 0.26), 0 2px 6px rgba(11, 44, 80, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.signin-page .secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+.signin-page .secure svg {
+  flex: none;
+  color: #8FA9C2;
+}
+
+/* ---------- Spinner ---------- */
+.signin-page .spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Mascotte (Nuage) ---------- */
+.signin-page .mascot {
+  position: relative;
+}
+
+.signin-page .mascot img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.signin-page .eye {
+  position: absolute;
+}
+
+.signin-page .pupil {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translate(var(--px, 0px), var(--py, 0px));
+  will-change: transform;
+  contain: layout style;
+}
+
+.signin-page .cloud-pupil {
+  width: 66%;
+  height: 66%;
+  background: radial-gradient(circle at 34% 30%, #54545E 0%, #2B2B34 42%, #131318 78%, #0B0B0F 100%);
+  box-shadow: inset 0 -4px 8px rgba(126, 99, 80, 0.5), inset 0 4px 7px rgba(24, 38, 62, 0.62), 0 1px 3px rgba(10, 20, 35, 0.35);
+}
+
+.signin-page .cloud-pupil::before {
+  content: "";
+  position: absolute;
+  width: 27%;
+  height: 27%;
+  left: 19%;
+  top: 15%;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(0.4px);
+  opacity: 0.97;
+}
+
+.signin-page .cloud-pupil::after {
+  content: "";
+  position: absolute;
+  width: 11%;
+  height: 11%;
+  right: 17%;
+  bottom: 19%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(0.8px);
+}
+
+.signin-page .shadow-pad {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(13, 48, 86, 0.26), rgba(13, 48, 86, 0) 70%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+/* ---------- Colonne art (nuage) ---------- */
+.signin-page .art-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.signin-page .art-col .mascot {
+  position: relative;
+  z-index: 3;
+}
+
+.signin-page .art-col .shadow-pad {
+  width: 62%;
+  height: 46px;
+  left: 19%;
+  bottom: -58px;
+}
+
+/* ---------- Alert d'erreur ---------- */
+.signin-page .alert-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 10px;
+  color: #DC2626;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .signin-page .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    max-width: none;
+    padding: 0 24px;
+    gap: 24px;
+  }
+
+  .signin-page .art-col {
+    order: -1;
+    margin: 86px auto 0;
+    width: 280px;
+  }
+
+  .signin-page .art-col .mascot {
+    width: 280px !important;
+  }
+
+  .signin-page .art-col .shadow-pad {
+    height: 22px;
+    bottom: -24px;
+    filter: blur(5px);
+  }
+
+  .signin-page .form-col {
+    margin-top: 40px;
+  }
+
+  .signin-page .card {
+    width: 100%;
+    padding: 26px 22px 22px;
+    border-radius: 18px;
+  }
+
+  .signin-page .card h2 {
+    font-size: 22px;
+  }
+
+  .signin-page .card .lede {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+
+  .signin-page form {
+    margin-top: 20px;
+  }
+
+  .signin-page .field {
+    margin-bottom: 15px;
+  }
+
+  .signin-page label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .signin-page input[type="email"],
+  .signin-page input[type="password"],
+  .signin-page input[type="text"] {
+    height: 48px;
+    font-size: 14.5px;
+  }
+
+  .signin-page .row {
+    margin: 0 0 19px;
+  }
+
+  .signin-page .check,
+  .signin-page .link {
+    font-size: 12.5px;
+  }
+
+  .signin-page .secure {
+    margin-top: 16px;
+    font-size: 11.5px;
+  }
+
+  .signin-page .btn {
+    height: 54px;
+    font-size: 15.5px;
+  }
+
+  .signin-page .icon-ghost {
+    display: none;
+  }
+}
+
+/* ---------- RTL (Arabe) ---------- */
+[dir="rtl"] .signin-page .wrap {
+  grid-template-columns: 1fr 470px;
+}
+
+[dir="rtl"] .signin-page .art-col {
+  order: -1;
+}
+
+[dir="rtl"] .signin-page .btn svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .signin-page .control .lead {
+  left: auto;
+  right: 15px;
+}
+
+[dir="rtl"] .signin-page input[type="email"],
+[dir="rtl"] .signin-page input[type="password"],
+[dir="rtl"] .signin-page input[type="text"] {
+  padding: 0 44px 0 46px;
+}
+
+[dir="rtl"] .signin-page .reveal {
+  right: auto;
+  left: 8px;
+}
+
+[dir="rtl"] .signin-page .alert-error {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] .signin-page .wrap {
+    flex-direction: column-reverse;
+  }
+}
+
+/* ---------- Validation visuelle ---------- */
+.signin-page input[type="email"]:invalid:not(:placeholder-shown),
+.signin-page input[type="password"]:invalid:not(:placeholder-shown) {
+  border-color: #e74c3c;
+}
+
+.signin-page input[type="email"]:invalid:not(:placeholder-shown):focus,
+.signin-page input[type="password"]:invalid:not(:placeholder-shown):focus {
+  box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.16);
+}
+
+.signin-page input[type="email"]:valid:not(:placeholder-shown),
+.signin-page input[type="password"]:valid:not(:placeholder-shown) {
+  border-color: #10b981;
+}
+
+.signin-page input[type="email"]:valid:not(:placeholder-shown):focus,
+.signin-page input[type="password"]:valid:not(:placeholder-shown):focus {
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}

@@ -16,7 +16,7 @@ class User(AbstractUser):
     departement = models.CharField(max_length=50)
 
     def save(self, *args, **kwargs):
-        # Synchronisation automatique : ADMIN <-> superuser
+        
         if self.role == self.Role.ADMIN:
             self.is_superuser = True
             self.is_staff = True  # nécessaire pour accéder à /admin/

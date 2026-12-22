@@ -136,7 +136,7 @@ export default function PortailEmployes() {
         <svg className="deco float-b" viewBox="0 0 200 120" style={{ left: "47%", bottom: "16%", width: "180px", opacity: 0.72, filter: "blur(1px)" }} aria-hidden="true"><use href="#cl" /></svg>
         <svg className="deco float-b" viewBox="0 0 200 120" style={{ right: "-110px", bottom: "-70px", width: "430px", opacity: 0.6, filter: "blur(7px)" }} aria-hidden="true"><use href="#cl" /></svg>
 
-        {/* ✅ Header intégré (remplace l'ancien <header> inline) */}
+        
         <Header />
 
         <main className="wrap" id="contenu" dir={isRtl ? "rtl" : "ltr"}>

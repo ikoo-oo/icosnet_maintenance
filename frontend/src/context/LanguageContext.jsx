@@ -14,7 +14,6 @@ export function useLanguage() {
 }
 
 export function LanguageProvider({ children }) {
-  // Lecture de la langue sauvegardée, sinon "fr" par défaut
   const [lang, setLang] = useState(() => {
     return localStorage.getItem("icosnet-lang") || "fr";
   });

@@ -9,8 +9,7 @@ export const translations = {
     footerCopy: "© {year} ICOSNET",
     heroTitle: "Votre portail maintenance,",
     heroAccent: "dans le nuage.",
-    heroSub:
-      "Accédez à votre espace de maintenance et collaborez efficacement à chaque intervention.",
+    heroSub: "Accédez à votre espace de maintenance et collaborez efficacement à chaque intervention.",
     signInTitle: "Connexion",
     signInSubtitle: "Accédez à votre espace employés ICOS NET.",
     emailLabel: "Adresse e-mail professionnelle",
@@ -23,6 +22,8 @@ export const translations = {
     secureAccess: "Accès réservé aux employés ICOS NET",
     showPassword: "Afficher le mot de passe",
     hidePassword: "Masquer le mot de passe",
+    loginError: "Identifiants incorrects. Veuillez réessayer.",
+    accountDisabled : "Compte désactivé. Vous devez contacter l’administrateur."
   },
   en: {
     headerLabel: "Employee Portal",
@@ -34,8 +35,7 @@ export const translations = {
     footerCopy: "© {year} ICOSNET",
     heroTitle: "Your maintenance portal,",
     heroAccent: "in the cloud.",
-    heroSub:
-      "Access your maintenance workspace and collaborate effectively on every intervention.",
+    heroSub: "Access your maintenance workspace and collaborate effectively on every intervention.",
     signInTitle: "Sign In",
     signInSubtitle: "Access your ICOS NET employee portal.",
     emailLabel: "Professional email address",
@@ -48,6 +48,8 @@ export const translations = {
     secureAccess: "Reserved for ICOS NET employees",
     showPassword: "Show password",
     hidePassword: "Hide password",
+    loginError: "Invalid credentials. Please try again.",
+    accountDisabled: "Account disabled. You have to contact the administrator.",
   },
   ar: {
     headerLabel: "بوابة الموظفين",
@@ -72,5 +74,7 @@ export const translations = {
     secureAccess: "مخصص لموظفي ICOS NET فقط",
     showPassword: "إظهار كلمة المرور",
     hidePassword: "إخفاء كلمة المرور",
+    loginError: "بيانات الاعتماد غير صحيحة. حاول مرة أخرى.",
+    accountDisabled: "الحساب معطّل. عليك التواصل مع المسؤول.",
   },
 };

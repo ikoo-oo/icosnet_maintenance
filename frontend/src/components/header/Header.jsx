@@ -2,6 +2,7 @@ import "./Header.css";
 import logoIcosnet from "../../assets/icosnetlogo.png";
 import { useLanguage } from "../../context/LanguageContext";
 
+
 const SUPPORT_HREF = "#aide";
 
 export default function Header({ navItems = [], user = null }) {
@@ -9,10 +10,10 @@ export default function Header({ navItems = [], user = null }) {
 
   return (
     <header className="app-header" dir={isRtl ? "rtl" : "ltr"}>
-      <a href="#contenu" className="skip-link">Aller au contenu</a>
+      {/* <a href="#contenu" className="skip-link">Aller au contenu</a> */}
 
       <div className="app-header__inner">
-        <a className="app-header__brand" href="/" aria-label={`${t.headerLabel} — Accueil`}>
+        <a className="app-header__brand" href="/portal" aria-label={`${t.headerLabel}`}>
           <img className="app-header__logo" src={logoIcosnet} alt="ICOS NET" />
           <span className="app-header__label">{t.headerLabel}</span>
         </a>
