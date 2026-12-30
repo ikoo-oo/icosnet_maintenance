@@ -106,3 +106,10 @@
   .app-header__help span, .app-header__help { font-size: 0; } /* garde l'icône seule */
   .app-header__help svg { width: 20px; height: 20px; }
 }
+/* ---- Refonte ---- */
+.app-header{background:#F1F7FDe6;border-bottom:1px solid #C5D6EA}
+.app-header__inner{padding:18px 24px;max-width:1190px}
+.app-header__label,.app-header__city{font-size:14px;font-weight:500;letter-spacing:.02em;color:#3D5573;border-left:1px solid #B9CCE2;padding-left:14px}
+.app-header .lang-select,.app-header__help{height:38px;border:1px solid #B5CBE6;border-radius:9px;background:#F6FAFE;color:#0B1F3F;font:600 14px inherit;font-family:inherit;padding:0 14px}
+.app-header :focus-visible{outline:3px solid #2F7BDD80;outline-offset:2px}
+@media (max-width:720px){.app-header__city{display:none}.app-header__inner{flex-wrap:wrap}.app-header__help{font-size:0}}

@@ -24,3 +24,11 @@
 @media (max-width: 720px) {
   .app-footer__inner { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
+/* ---- Refonte : pied de page clair ---- */
+.app-footer{background:#E9F3FC;color:#2C4565;border-top:1px solid #C5D6EA}
+.app-footer__inner{max-width:1190px;padding:18px 24px;justify-content:flex-start}
+.app-footer__logo{display:none}
+.app-footer__note,.app-footer__copy,.app-footer__links a{color:#2C4565;font-size:13.5px}
+.app-footer__links a::before{content:"•";margin-inline-end:20px;color:#8CA9C9}
+.app-footer__meta{margin-inline-start:auto}
+.app-footer__version{background:none;padding:0;color:#1F6FC4;font-family:inherit}

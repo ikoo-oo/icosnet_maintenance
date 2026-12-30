@@ -23,7 +23,7 @@
   overflow-x: hidden;
 }
 
-.signin-page * {
+:where(.signin-page) * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -598,3 +598,14 @@
 .signin-page input[type="password"]:valid:not(:placeholder-shown):focus {
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
 }
+/* ---- Refonte ---- */
+.signin-page .stage{background:linear-gradient(165deg,#EAF4FC,#D6E9F9 55%,#C3DCF4)}
+.signin-page .wrap{max-width:1190px;padding:56px 24px;gap:64px}
+.signin-page .btn{background:linear-gradient(100deg,#1E86D6,#3A5BDD);border:2px solid #5AA8EC;box-shadow:0 10px 24px #2F6FD640}
+@media (prefers-reduced-motion:reduce){.signin-page *{animation:none!important;transition:none!important}}
+
+.signin-page .card{padding:56px 48px 48px;border:2px solid #fff;border-radius:26px}
+.signin-page .card h2{font-size:34px;font-weight:700}
+.signin-page .btn-block{margin-top:8px}
+.signin-page input:is([type]):valid:not(:placeholder-shown){border-color:var(--line)}
+@media (max-width:900px){.signin-page .wrap,[dir="rtl"] .signin-page .wrap{display:flex;flex-direction:column;padding:28px 18px;gap:20px}.signin-page .art-col{width:100%;max-width:340px;margin:0 auto}.signin-page .card{padding:28px 22px}.signin-page .form-col{margin:0}}

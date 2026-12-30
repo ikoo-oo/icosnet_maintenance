@@ -3,27 +3,30 @@ from django.db import models
 
 
 class User(AbstractUser):
-    class Role(models.TextChoices):
-        ADMIN = "ADMIN", "Administrateur"
-        DEMANDEUR = "DEMANDEUR", "Demandeur"
-        PILOTE = "PILOTE", "Pilote"
-        VALIDEUR = "VALIDEUR", "Valideur"
-        EXECUTANT = "EXECUTANT", "Executant"
+   
 
-    role = models.CharField(
-        max_length=20, choices=Role.choices, default=Role.DEMANDEUR)
     email = models.EmailField(unique=True)
-    departement = models.CharField(max_length=50)
 
-    def save(self, *args, **kwargs):
-        
-        if self.role == self.Role.ADMIN:
-            self.is_superuser = True
-            self.is_staff = True  # nécessaire pour accéder à /admin/
-        else:
-            self.is_superuser = False
-            self.is_staff = False
-        super().save(*args, **kwargs)
+    departement = models.CharField(max_length=50, blank=True, null=True)
+
+    # Habilitations : qui peut être désigné dans chaque fonction.
+    can_be_pilote = models.BooleanField(default=False)
+    can_be_valideur = models.BooleanField(default=False)
+    can_be_executant = models.BooleanField(default=False)
+
+    must_change_password = models.BooleanField(default=False)
+    failed_login_attempts = models.PositiveSmallIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
-        return f"{self.username} ({self.get_role_display()})"
+        habilitations = [
+            label
+            for flag, label in (
+                (self.can_be_pilote, "pilote"),
+                (self.can_be_valideur, "valideur"),
+                (self.can_be_executant, "exécutant"),
+            )
+            if flag
+        ]
+        suffixe = ", ".join(habilitations) if habilitations else "aucune habilitation"
+        return f"{self.username} ({suffixe})"

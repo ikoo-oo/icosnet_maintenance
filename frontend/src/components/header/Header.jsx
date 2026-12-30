@@ -5,7 +5,7 @@ import { useLanguage } from "../../context/LanguageContext";
 
 const SUPPORT_HREF = "#aide";
 
-export default function Header({ navItems = [], user = null }) {
+export default function Header({ navItems = [], user = null, label }) {
   const { lang, setLang, t, isRtl } = useLanguage();
 
   return (
@@ -15,7 +15,8 @@ export default function Header({ navItems = [], user = null }) {
       <div className="app-header__inner">
         <a className="app-header__brand" href="/portal" aria-label={`${t.headerLabel}`}>
           <img className="app-header__logo" src={logoIcosnet} alt="ICOS NET" />
-          <span className="app-header__label">{t.headerLabel}</span>
+          <span className="app-header__label">{label || t.headerLabel}</span>
+          <span className="app-header__city">{lang === "ar" ? "الجزائر" : lang === "en" ? "Algiers" : "Alger"}</span>
         </a>
 
         {navItems.length > 0 && (

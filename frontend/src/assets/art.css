@@ -1,0 +1,7 @@
+
+.art{position:relative;width:100%;max-width:var(--w,620px);margin:0 auto;animation:hover-y 7s ease-in-out infinite}
+.art img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);mask-composite:intersect}
+.glow{position:absolute;width:2.6%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#8ff6ff,#8ff6ff00 70%);animation:pulse 2.8s ease-in-out infinite}
+@keyframes hover-y{50%{transform:translateY(-9px)}}
+@keyframes pulse{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.art,.glow{animation:none}}
