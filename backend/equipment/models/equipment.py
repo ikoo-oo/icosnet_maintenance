@@ -2,7 +2,7 @@ from django.conf import settings
 from django.db import models
 
 
-class TypeEquipement(models.Model):
+class TypeEquipment(models.Model):
     class Categorie(models.TextChoices):
         SOFT = "SOFT", "Soft"
         HARD = "HARD", "Hard"
@@ -18,11 +18,11 @@ class TypeEquipement(models.Model):
         return f"{self.libelle} ({self.categorie})"
 
 
-class Equipement(models.Model):
+class Equipment(models.Model):
     nom = models.CharField(max_length=120)
     # RG07 / RG08 : un type obligatoire, partagé par plusieurs équipements
     type = models.ForeignKey(
-        TypeEquipement, on_delete=models.PROTECT, related_name="equipements"
+        TypeEquipment, on_delete=models.PROTECT, related_name="Equipments"
     )
     emplacement = models.CharField(max_length=120)
     description = models.TextField(blank=True)
@@ -30,7 +30,7 @@ class Equipement(models.Model):
     archive = models.BooleanField(default=False)
     administrateur = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT,
-        null=True, editable=False, related_name="equipements_geres",
+        null=True, editable=False, related_name="Equipments_geres",
     )
 
     class Meta:
@@ -41,7 +41,7 @@ class Equipement(models.Model):
 
     def maintenance_en_cours(self):
         """RG12. S'active quand DemandeMaintenance aura
-        equipements = ManyToManyField(Equipement, related_name="demandes")."""
+        Equipments = ManyToManyField(Equipment, related_name="demandes")."""
         demandes = getattr(self, "demandes", None)
         if demandes is None:
             return False

@@ -35,6 +35,7 @@ async function request(path, { method = "GET", body } = {}) {
   return data;
 }
 
+//Gestions des utilisateurs
 export const getSummary = () =>
   request("account/dashboard/admin/");
 
@@ -52,3 +53,28 @@ export const updateUser = (id, changes) =>
     method: "PATCH",
     body: changes,
   });
+
+//gestion des Equipments
+
+export const getTypes = () => request("equipment/types/");
+
+export const saveType = (id, data) =>
+  request(id ? `equipment/types/${id}/` : "equipment/types/", {
+    method: id ? "PATCH" : "POST",
+    body: data,
+  });
+
+export const getEquipments = ({ page, search, archives }) =>
+  request(
+    `equipment/?page=${page}&search=${encodeURIComponent(search)}${archives ? "&archives=1" : ""}`
+  );
+
+export const saveEquipment = (id, data) =>
+  request(id ? `equipment/${id}/` : "equipment/", {
+    method: id ? "PATCH" : "POST",
+    body: data,
+  });
+
+export const archiveEquipment = (id, confirmer = false) =>
+  request(`equipment/${id}/archiver/`, { method: "POST", body: { confirmer } });
+

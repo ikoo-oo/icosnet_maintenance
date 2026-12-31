@@ -1,20 +1,20 @@
 from rest_framework import serializers
 
-from .models import Equipement, TypeEquipement
+from .models import Equipment, TypeEquipment
 
 
-class TypeEquipementSerializer(serializers.ModelSerializer):
+class TypeEquipmentSerializer(serializers.ModelSerializer):
     class Meta:
-        model = TypeEquipement
+        model = TypeEquipment
         fields = ["id", "libelle", "categorie", "description"]
 
 
-class EquipementSerializer(serializers.ModelSerializer):
+class EquipmentSerializer(serializers.ModelSerializer):
     type_libelle = serializers.CharField(source="type.libelle", read_only=True)
     categorie = serializers.CharField(source="type.categorie", read_only=True)
 
     class Meta:
-        model = Equipement
+        model = Equipment
         fields = ["id", "nom", "type", "type_libelle", "categorie",
                   "emplacement", "description", "archive"]
         read_only_fields = ["archive"]
